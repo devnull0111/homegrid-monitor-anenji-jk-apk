@@ -31,6 +31,19 @@ Result: a simple "install and use" setup for local inverter + BMS monitoring wit
 - Improved language support: UA/EN in both APK and dashboard.
 - Multiple bug fixes.
 
+## Update v1.2
+
+- Added "Night Tariff": automatic day/night switching, weekday schedule, and separate charging settings.
+- Added mini-dashboard optimized for phones.
+- Added inverter settings diagnostics (snapshot + compare).
+- Extended inverter profile support (6 / 11 / 12 / 4.2).
+- Improved inverter settings screen.
+- Added minimal PV support (very minimal 🙂).
+- Fixed many bugs and improved stability.
+
+Official Telegram channel:
+- https://t.me/homegridmonitor
+
 ## Current Features
 
 - Live inverter monitoring: voltage, frequency, current, power, modes, temperature.
