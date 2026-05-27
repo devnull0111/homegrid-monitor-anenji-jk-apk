@@ -1,158 +1,281 @@
-# HomeGrid Monitor (APK Release)
+# HomeGrid Monitor
 
-Android APK for local inverter and BMS monitoring.
-Inverter: ANENJI, Aninerel
-BMS: Jikong (JK)
+![HomeGrid Monitor v1.8](photo/homegrid-monitor-v1.8-banner.png)
 
-This repository contains only the ready-to-install APK and launch documentation.
+![Android](https://img.shields.io/badge/Android-8.0%2B-3DDC84?logo=android&logoColor=white)
+![Local dashboard](https://img.shields.io/badge/Dashboard-HTTP%20%2B%20WebSocket-2563eb)
+![BMS](https://img.shields.io/badge/BMS-JK%20%7C%20Daly%20%7C%20Felicity%20%7C%20SHBMS-16a34a)
+![Remote access](https://img.shields.io/badge/Remote%20access-Cloudflare%20Quick%20Tunnel-f97316)
+![Languages](https://img.shields.io/badge/Languages-UA%20%7C%20EN-0f172a)
 
-## Why This Was Built
+`HomeGrid Monitor` is an Android app for local inverter, BMS, solar generation, and energy monitoring. It turns a regular Android phone into a permanent local hub: the phone reads device telemetry, keeps a background service running, and serves a web dashboard for the phone itself, a PC, or any other device in your network.
 
-This project was created for one practical goal: to get **real-time inverter monitoring in the simplest possible way**, without ESP controllers, separate gateways, or extra hardware.
+The project is built for home off-grid and hybrid energy systems where you want practical monitoring without a separate Raspberry Pi, ESP gateway, Home Assistant instance, or always-on external server.
 
-The system uses an **old Android phone** as a permanent local hub. The phone talks to both the inverter (SmartESS-like local scenario) and JK BMS, then serves one unified web dashboard.
+## What HomeGrid Monitor Does
 
-Result: a simple "install and use" setup for local inverter + BMS monitoring with optional remote viewing (through LAN access, VPN, or port forwarding, depending on your setup).
+- shows inverter, battery, grid, load, and PV state in real time;
+- collects history, charts, and energy summaries;
+- works as a local dashboard hosted on an Android phone;
+- opens from other devices on the LAN through a browser;
+- supports BMS integrations over BLE/Wi-Fi depending on the model;
+- includes a mini Dashboard for quick phone checks;
+- manages supported inverter settings through the web UI;
+- supports automations for `secondary output` and night tariff behavior;
+- sends Telegram notifications for important events;
+- can expose remote access through Cloudflare Quick Tunnel;
+- includes Ukrainian and English localization.
 
-## What This Project Does
+## Who It Is For
 
-`HomeGrid Monitor` runs a local Android service that:
-- reads inverter data over TCP/UDP (via Wi-Fi datalogger);
-- reads JK BMS data over BLE;
-- hosts a local web dashboard (HTTP + WebSocket) that can be opened from phone/PC in the same network.
+HomeGrid Monitor is useful if you want to:
 
-## What's New
+- see real battery and inverter state without manual checks;
+- reuse an old Android phone as an always-on energy monitor;
+- have one dashboard for inverter, BMS, PV, and energy data;
+- keep monitoring local without requiring a cloud service;
+- receive notifications for overheating, grid loss, high load, and other events;
+- automate an auxiliary inverter output by SOC, PV, or load.
 
-- UI polished for phones: fewer broken blocks, better wrapping, and better font scaling.
-- Dashboard top section reorganized: status, buttons, period, and dates are now easier to use.
-- PIN removed from the main dashboard controls, moved to settings; added warning for default `0000` PIN.
-- Added "open dashboard in external browser" action.
-- Added proper checks before BMS start (Bluetooth enabled + MAC configured).
-- Improved language support: UA/EN in both APK and dashboard.
-- Multiple bug fixes.
+## Community and Feedback
 
-## Update v1.2
+- Channel: [t.me/homegridmonitor](https://t.me/homegridmonitor)
+- User chat: [t.me/+xjeVqEiVlwI1MTky](https://t.me/+xjeVqEiVlwI1MTky)
 
-- Added "Night Tariff": automatic day/night switching, weekday schedule, and separate charging settings.
-- Added mini-dashboard optimized for phones.
-- Added inverter settings diagnostics (snapshot + compare).
-- Extended inverter profile support (6 / 11 / 12 / 4.2).
-- Improved inverter settings screen.
-- Added minimal PV support (very minimal 🙂).
-- Fixed many bugs and improved stability.
+## Support Development
 
-Official Telegram channel:
-- https://t.me/homegridmonitor
+The project is built and maintained manually. Financial support helps free up more time for development, hardware testing, and new feature work.
 
-## Current Features
+- Support: [send.monobank.ua/jar/8vxkAxfVWg](https://send.monobank.ua/jar/8vxkAxfVWg)
 
-- Live inverter monitoring: voltage, frequency, current, power, modes, temperature.
-- Live BMS monitoring: SOC/SOH, current, power, temperatures, cells, delta, balancing.
-- Detailed BMS page (`/bms_details.html`):
-  - `Settings / Flags / Config`;
-  - editing supported parameters (including `SOC Re-Bulk`).
-- Inverter settings page (`/inverter_settings.html`):
-  - category tabs;
-  - read/write for supported parameters.
-- Dashboard charts: `Power`, `Voltage`, `Current`, `Thermal`, `Cells`, `Energy`.
-- Local API + WebSocket for real-time updates.
-- Stable background mode: foreground service, autostart, keep-alive.
+## Support Matrix
 
-## Verified Compatibility
+| Category | Supported |
+| --- | --- |
+| Inverters | ANENJI 4.2 kW, ANENJI 6.2 kW, ANENJI 11, Aninerel 4.2 kW, Aninerel 6.2 kW, Aninerel 11 |
+| Inverter profiles | `4.2`, `6`, `11`, `12` |
+| BMS | JK BLE, partial Daly BMS, Felicity Wi-Fi BMS, Felicity BLE, SHBMS / Saihang BLE / Anenji |
+| Dashboard | full dashboard, mini Dashboard, BMS pages, inverter settings, PV analytics |
+| Access | Android WebView, LAN browser, Cloudflare Quick Tunnel |
+| Notifications | Telegram notifications through a separate backend |
+| Languages | Ukrainian, English |
+| Android | Android 8.0+ |
 
-Tested on:
-- ANENJI 4.2 kW
-- ANENJI 6.2 kW
-- Aninerel 4.2 kW
-- Aninerel 6.2 kW
+Verified BMS models:
 
-BMS (BLE):
-- JK-PB2A16S20P (v19)
-- JK-B1A8S20P (v19)
+- `JK-PB2A16S20P (v19)`
+- `JK-B1A8S20P (v19)`
 
-Note:
-- JK BLE typically allows **only one active connection at a time**. If the official BMS app is open, HomeGrid may fail to connect.
+Note: JK BLE usually allows only one active client connection at a time. If the official BMS app is open, `HomeGrid Monitor` may fail to connect.
+
+## How It Works
+
+1. An Android phone runs the local background service.
+2. The service reads the inverter over TCP/UDP through a Wi-Fi datalogger.
+3. BMS data is read through BLE or a Wi-Fi integration when supported by the model.
+4. The local backend serves HTTP API, WebSocket, and the web dashboard.
+5. The dashboard opens inside the APK or from a browser on the local network.
+6. Cloudflare Quick Tunnel can be used for remote access.
+7. Telegram notifications can be enabled for important events.
+
+## Core Features
+
+### Live inverter monitoring
+
+- voltage, current, frequency, power, temperature;
+- grid state, load, and operating modes;
+- phase/output values for supported profiles;
+- WebSocket updates without manual refresh.
+
+### BMS monitoring
+
+- SOC / SOH;
+- charge, discharge, current, power;
+- cells, delta, temperatures;
+- balancing, MOS, flags, and status;
+- battery cell chart;
+- BMS-only mode without requiring an inverter connection.
+
+### Dashboard and mini Dashboard
+
+- full dashboard with `Power`, `Voltage`, `Current`, `Thermal`, `Cells`, and `Energy` charts;
+- mini Dashboard for quick phone checks;
+- light and dark themes;
+- updated UI with navigation, compact blocks, and better mobile layout.
+
+### PV analytics
+
+- dedicated PV analytics section;
+- long solar generation history;
+- PV power and accumulated energy charts;
+- site settings;
+- generation model and forecast-oriented logic.
+
+### Automations
+
+- automations for `secondary output`;
+- night tariff as part of the automation scenarios;
+- scenarios based on SOC, PV generation, load, or combined conditions;
+- ready presets and custom rules;
+- execution log and automation events.
+
+### Telegram notifications
+
+- important events delivered directly to Telegram;
+- notifications for overheating, low charge, high load, grid loss/restore;
+- automation success and failure notifications;
+- compact user-facing settings.
+
+### Remote access
+
+- Cloudflare Quick Tunnel for remote access to the local dashboard;
+- useful when checking the system outside the home network;
+- no manual port forwarding required for the typical quick tunnel flow.
+
+### Inverter and BMS settings
+
+- inverter settings page with categories;
+- read/write access for supported parameters;
+- settings diagnostics, snapshots, and change comparison;
+- BMS details with `Settings`, `Flags`, and `Config` sections;
+- in-app FAQ page.
+
+### Local API
+
+- local endpoints for status, history, energy summary, BMS, and settings;
+- WebSocket for live updates;
+- improved Android WebView and local API infrastructure in recent updates.
+
+## Notable Releases
+
+### v1.8
+
+One of the largest project updates:
+
+- automations for `secondary output` and night tariff behavior;
+- Telegram notifications;
+- remote access through Cloudflare Quick Tunnel;
+- new PV analytics section;
+- new BMS integrations: Felicity Wi-Fi, Felicity BLE, SHBMS / Saihang BLE / Anenji;
+- refreshed interface with light and dark themes;
+- updated mini Dashboard;
+- improved telemetry, history, energy data, Android WebView, API, and WebSocket behavior;
+- manual device geolocation selection;
+- Ukrainian and English localization for new screens;
+- removal of legacy components replaced by the new interface.
+
+### v1.3
+
+A release focused on stability, a new UI, and user-requested features:
+
+- updated Android setup screen;
+- status refresh and improved localization;
+- dark theme for the whole app;
+- partial Daly BMS support;
+- in-app FAQ page;
+- battery cell chart;
+- optimized BMS-only operation without an inverter;
+- bug fixes and stability improvements.
+
+### v1.2
+
+- night tariff as an automation scenario;
+- mini Dashboard;
+- inverter settings diagnostics;
+- expanded inverter profile support;
+- improved inverter settings screen;
+- minimal PV support;
+- bug fixes and stability improvements.
 
 ## Repository Contents
 
-- `apk/HomeGridMonitor-v1.0-debug.apk` - ready APK
-- `photo/` - interface screenshots
+- `apk/app-release.1.8.1.apk` - current APK asset in this repository
+- `photo/homegrid-monitor-v1.8-banner.png` - banner for the latest major update
+- `photo/dashboard-full-v1.8.png` - updated full dashboard
+- `photo/mini-dashboard-v1.8.png` - updated mini Dashboard
+- `photo/pv-analytics-v1.8.png` - PV analytics
+- `photo/pv-settings-v1.8.png` - PV site settings
+
+This README describes the project evolution up to `v1.8`. The current installable APK is stored at `apk/app-release.1.8.1.apk`.
 
 ## Screenshots
 
-### APK (Main Screen)
-![APK Main Screen](photo/apkPhoto.png)
+### Full dashboard
+![Full Dashboard](photo/dashboard-full-v1.8.png)
 
-### Dashboard (Main)
-![Dashboard Main](photo/index-2026-02-11-17_22_42.png)
+### Mini Dashboard
+![Mini Dashboard](photo/mini-dashboard-v1.8.png)
 
-### BMS Details
-![BMS Details](photo/bms-details-html-2026-02-11-17_23_26.png)
+### PV analytics
+![PV Analytics](photo/pv-analytics-v1.8.png)
 
-### Inverter Settings
-![Inverter Settings](photo/inverter-settings-html-2026-02-11-17_22_59.png)
+### PV settings
+![PV Settings](photo/pv-settings-v1.8.png)
 
 ## Quick Start
 
 1. Install the APK on an Android device.
-2. Grant required permissions (Bluetooth, Nearby devices, Notifications, etc.).
-3. In the app, set:
-   - BMS MAC (can be filled via scan);
+2. Grant the required permissions: Bluetooth, Nearby devices, Notifications, and any other permissions requested by the APK.
+3. Configure in the app:
+   - BMS MAC or find the BMS with scan;
    - inverter IP;
-   - local IP (phone IP in your LAN);
-   - TCP/UDP ports (usually `8899` / `58899`).
+   - local phone IP;
+   - inverter TCP/UDP ports.
 4. Tap **Start monitoring**.
-5. Open dashboard:
-   - on phone: built-in WebView;
-   - on PC/another LAN device: `http://<PHONE_IP>:18899/`.
+5. Open the dashboard:
+   - on the phone in the built-in view;
+   - or from another device on the LAN at `http://<PHONE_IP>:18899/`.
 
-## Important Network Recommendations (Strongly Recommended)
+## Network Recommendations
 
-For better stability, set DHCP reservations in your router:
+For stable operation, it is recommended to:
 
-1. Reserve IP for the phone running the app.
-2. Reserve IP for the inverter Wi-Fi datalogger.
-3. Confirm both devices are in the same subnet (for example `192.168.0.x`).
-4. Disable AP Isolation / Client Isolation on Wi-Fi.
-5. Disable aggressive battery optimization for this app on the phone.
+1. Reserve a DHCP IP for the phone.
+2. Reserve a DHCP IP for the inverter Wi-Fi datalogger.
+3. Keep the phone and inverter in the same subnet.
+4. Disable `AP Isolation` / `Client Isolation` on the router.
+5. Disable aggressive battery optimization for this app.
 
-Why this matters:
-- if IP changes after device/router reboot, connection may break;
-- fixed DHCP leases prevent random connection loss caused by address changes.
+This removes a common issue where addresses change after a router or phone reboot and connectivity becomes unstable.
 
 ## Default Values
 
-- Local API/dashboard port: `18899`
-- Inverter TCP port: `8899`
-- Inverter UDP port: `58899`
+- local dashboard/API: `18899`
+- inverter TCP: `8899`
+- inverter UDP: `58899`
 
-## Limitations and Notes
-
-- This is local monitoring inside your network.
-- JK BMS BLE allows one active client connection.
-- If inverter/network is unavailable, dashboard shows last available telemetry and connection errors.
-
-## Troubleshooting
+## Common Problems
 
 ### BMS does not connect
-- Close the official BMS app.
-- Restart Bluetooth.
-- Verify MAC address.
+
+- close the official BMS app;
+- restart Bluetooth;
+- verify the MAC address;
+- make sure the BMS is not already occupied by another client.
 
 ### Inverter does not respond
-- Verify inverter IP/ports.
-- Verify phone and inverter are in the same LAN.
-- Check router settings (client isolation).
+
+- verify IP and ports;
+- verify that the phone and inverter are in the same LAN;
+- check that the router does not isolate clients.
 
 ### Dashboard does not open from PC
-- Verify service is started in the app.
-- Verify phone IP and port `18899`.
-- Check router firewall/guest network restrictions.
+
+- make sure the service is running;
+- verify phone IP and port `18899`;
+- check firewall, guest Wi-Fi, or other network restrictions.
+
+## Limitations
+
+- this is local monitoring inside your own network;
+- BLE BMS access can be limited to a single active client;
+- if inverter or network connectivity is lost, the dashboard shows the last available telemetry and connection errors;
+- this repository contains a ready APK, not the full application source code.
 
 ## Security
 
-Use the app only in a trusted local network.
+Use the app only inside a trusted local network or through your own secure remote-access method.
 
 ## License
 
-No separate open-source license by default (all rights reserved), unless project owner states otherwise.
+No separate open-source license is declared for this release repository. Unless the project owner states otherwise, treat the contents as `all rights reserved`.
