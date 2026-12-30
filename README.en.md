@@ -1,3 +1,9 @@
+**The current version is on Google Play: [install HomeGrid Monitor](https://play.google.com/store/apps/details?id=com.socmaster.homegrid.monitor&hl=en&referrer=utm_source%3Dgithub%26utm_medium%3Dreadme%26utm_campaign%3Dapk_repo)**
+
+The 1.8.1 APK in this repository is outdated and no longer updated. It stays here only as an archive.
+
+The app runs on an Android phone or TV box, reads your inverter and BMS at home, keeps the history and opens a dashboard in your computer’s browser. The Free plan covers one inverter and one BMS, with no end date. See the [equipment list](https://homegridmonitor.com/en/#equipment) and the [guides](https://homegridmonitor.com/en/guides/).
+
 # HomeGrid Monitor
 
 ![HomeGrid Monitor v1.8](photo/homegrid-monitor-v1.8-banner.png)

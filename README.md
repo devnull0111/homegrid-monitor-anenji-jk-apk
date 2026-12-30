@@ -209,14 +209,14 @@ HomeGrid Monitor корисний, якщо ви хочете:
 
 ## Вміст репозиторію
 
-- `apk/app-release.1.8.1.apk` — поточний APK-артефакт у цьому репозиторії
+- `apk/app-release.1.8.1.apk` — архівний APK-артефакт у цьому репозиторії
 - `photo/homegrid-monitor-v1.8-banner.png` — банер останнього великого оновлення
 - `photo/dashboard-full-v1.8.png` — оновлений повний dashboard
 - `photo/mini-dashboard-v1.8.png` — оновлений mini Dashboard
 - `photo/pv-analytics-v1.8.png` — PV-аналітика
 - `photo/pv-settings-v1.8.png` — налаштування PV-майданчика
 
-README описує актуальний розвиток проєкту до `v1.8`. Поточний APK-файл для встановлення лежить у `apk/app-release.1.8.1.apk`.
+README описує актуальний розвиток проєкту до `v1.8`. Архівний APK-файл для встановлення лежить у `apk/app-release.1.8.1.apk`.
 
 ## Скріншоти
 
