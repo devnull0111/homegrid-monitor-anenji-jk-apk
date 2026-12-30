@@ -195,14 +195,14 @@ A release focused on stability, a new UI, and user-requested features:
 
 ## Repository Contents
 
-- `apk/app-release.1.8.1.apk` - current APK asset in this repository
+- `apk/app-release.1.8.1.apk` - archived APK asset in this repository
 - `photo/homegrid-monitor-v1.8-banner.png` - banner for the latest major update
 - `photo/dashboard-full-v1.8.png` - updated full dashboard
 - `photo/mini-dashboard-v1.8.png` - updated mini Dashboard
 - `photo/pv-analytics-v1.8.png` - PV analytics
 - `photo/pv-settings-v1.8.png` - PV site settings
 
-This README describes the project evolution up to `v1.8`. The current installable APK is stored at `apk/app-release.1.8.1.apk`.
+This README describes the project evolution up to `v1.8`. The archived APK is stored at `apk/app-release.1.8.1.apk`.
 
 ## Screenshots
 
